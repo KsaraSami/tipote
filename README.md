@@ -1,6 +1,6 @@
 # Tipote
 
-[Pelaa Tipotea selaimessa](https://tipote-kuokkala.growingmeringue2048.chatgpt.site/)
+[Pelaa Tipotea selaimessa](https://tipote.ipote.workers.dev/)
 
 Tipote on 2–6 pelaajan korttipeli. Valitse seitsemästä kortista kaksi holdemiin ja käytä muut viisi tikkiin ja pokeriin. Tavoitteena on päättää kierros tasan viiteen pisteeseen. Tarkemmat säännöt löytyvät pelin päävalikosta.
 
