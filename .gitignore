@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+*.log
+*.tar.gz
+*.zip
+*.dat
+sound-source/
+tipote-mobile/
+.openai/
+dist/
+room.bundle.js
+/Tipote.html
+/Olohuone.html
+/*.png

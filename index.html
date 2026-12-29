@@ -1,0 +1,45 @@
+<!doctype html><html lang="fi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#062f29"><title>Tipote</title>
+<link rel="stylesheet" href="style.css">
+<section id="home" hidden aria-label="Päävalikko">
+ <div class="titleArt"><img id="wordmark" alt="Tipote"><div class="motif" aria-hidden="true">♣ <span>♦</span> ♠ <span>♥</span></div></div>
+ <div id="choices">
+  <button id="resume" onclick="resumeGame()">Takaisin peliin</button>
+  <button onclick="settings()">Uusi peli</button>
+  <button onclick="onlineMenu()">Verkkopeli</button>
+  <button onclick="browseDeck()">Korttipakka</button>
+  <button onclick="rules.showModal()">Säännöt</button>
+  <button id="soundSwitch" aria-pressed="true" onclick="sound.toggle()">Äänet päällä</button>
+ </div>
+ <div class="location">KUOKKALA <span>◆</span> JYVÄSKYLÄ</div>
+</section>
+<header><button id="centerView" title="Keskitä näkymä" aria-label="Keskitä näkymä">⌖</button><button aria-label="Päävalikko" title="Päävalikko" onclick="mainMenu()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></header>
+<main id="game"></main>
+<div id="netNote" hidden role="status"></div>
+<dialog id="network">
+<h2>Verkkopeli</h2>
+<p id="lanInfo">Avaa Tipote-kansiosta <b>Verkkopeli.cmd</b>. Se käynnistää palvelimen ja avaa pelin selaimeen. Jos olet liittymässä kaverin peliin, avaa hänen kutsulinkkinsä samassa lähiverkossa.</p>
+<div id="joinForm">
+<label>Nimimerkki<input id="nick" maxlength="14" placeholder="Oma nimi" autocomplete="off"></label>
+<button id="createBtn" class="gold" onclick="enterRoom('create')">Luo huone</button>
+<label>Huonekoodi<input id="joinCode" inputmode="numeric" maxlength="6" placeholder="123456"></label>
+<button class="gold" id="joinBtn" onclick="enterRoom('join')">Liity huoneeseen</button>
+<p id="networkHelp">Käytä luotettua lähiverkkoa. Kutsulinkillä saa myös kuvapakan. Pidä välilehti auki pelin ajan.</p>
+</div>
+<div id="waiting" hidden>
+<div class="label">Huonekoodi</div><strong id="roomNo"></strong>
+<p id="address"></p><button id="shareRoom" onclick="shareInvite()">Jaa kutsulinkki</button><p id="roster"></p><p id="waitingText"></p>
+<button class="gold" id="startOnline" onclick="netAct('start')">Aloita peli</button>
+<button id="exitRoom" onclick="leaveRoom()">Poistu</button>
+</div>
+<p id="netError" role="alert"></p>
+<button id="dismissNet" onclick="network.close()">Takaisin</button></dialog>
+<dialog id="setup"><h2>Uusi peli</h2><label>Pelaajia yhteensä<select id="total" onchange="counts()"></select></label><label>Samalla laitteella pelaavia<select id="local"></select></label><label>Ensimmäisen pelaajan paikka<select id="firstSeat"><option value="0">1 · Sohva</option><option value="1">2 · Sohva ikkunan vieressä</option><option value="2">3 · Ikkunan pääty</option><option value="3">4 · TV:n puoli, ikkuna</option><option value="4">5 · TV:n puoli, keittiö</option><option value="5">6 · Keittiön pääty</option></select></label><p>Loput pelaajat ovat tietokonevastustajia. <span id="replaceWarning">Uusi peli korvaa nykyisen pelin.</span></p><button class="gold" onclick="start(+total.value,+local.value,+firstSeat.value);setup.close()">Aloita uusi peli</button><button onclick="setup.close()">Peruuta</button></dialog>
+<dialog id="pack"><button class="closePack" onclick="pack.close()">Sulje</button><h2>Tipoten korttipakka</h2><div id="preview"></div><div id="suitTabs"></div><div id="faces"></div></dialog>
+<dialog id="rules"><h2>Tipoten säännöt</h2><button onclick="browseDeck()">Katso korttipakka</button><p>Kerää tasan tavoitteen verran pisteitä. Aluksi tavoite on 5. Pelaajia voi olla 2–6.</p>
+<b>Valinta</b><p>Valitse seitsemästä kortista kaksi salaa holdemiin. Viisi muuta käytetään sekä tikkiin että pokeriin. Valinta on lopullinen.</p>
+<b>1 · Tikki</b><p>Pelaa aloitusmaata, jos voit. Valttia ei ole. Ässä on suurin. Vuoro kulkee myötäpäivään. Aloitusmaan suurin voittaa ja aloittaa seuraavan tikin. Vain viides tikki tuo pisteen. Kakkosella voittamalla saat vielä lisäpisteen.</p>
+<b>2 · Pokeri</b><p>Paras alkuperäisten viiden tikkikortin käsi saa pisteen.</p>
+<b>3 · Holdem</b><p>Paras viiden kortin yhdistelmä kahdesta omasta ja viidestä yhteisestä kortista saa pisteen. Molemmissa pokerivaiheissa kaikki parhaan käden jakavat saavat pisteen.</p>
+<details><summary>Käsien arvojärjestys</summary><p>Värisuora, neloset, täyskäsi, väri, suora, kolmoset, kaksi paria, pari, korkein kortti. Ässä voi olla suoran pienin kortti.</p></details>
+<p>Kaikkien vaiheiden jälkeen tavoitteen ylittänyt putoaa nollaan. Tasan tavoitteessa oleva voittaa. Jos heitä on useampi, tavoite nousee viidellä ja pisteet säilyvät. Uudessa jaossa aloittaja siirtyy myötäpäivään.</p><button class="gold" onclick="rules.close()">Sulje</button></dialog>
+<script src="portraits.js"></script><script src="deck.js"></script><script src="sfx.js"></script><script src="engine.js"></script><script src="room.bundle.js"></script><script src="play.js"></script><script src="network.js"></script></html>

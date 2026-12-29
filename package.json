@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "scripts": {
+    "room": "node room-build.cjs",
+    "test": "node test.cjs && node network.test.cjs",
+    "lan": "node server.cjs --lan",
+    "build": "node build.cjs && node room-build.cjs",
+    "build:cloud": "npm run build && node mobile.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "three": "0.160.1"
+  }
+}

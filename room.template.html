@@ -1,0 +1,17 @@
+<!doctype html><html lang="fi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tipote – Olohuone</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#111;color:#fff4cd;font:bold 15px monospace}
+canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:grab}
+header,footer,#pad{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap}
+header{top:12px;background:#141612db;padding:8px 13px;border-left:4px solid #e3b457}
+footer{bottom:16px;text-align:center;text-shadow:1px 2px #000}
+button{color:inherit;background:#171916e8;border:2px outset #9b9279;font:inherit;min-width:36px;height:42px;margin:2px;cursor:pointer}
+body:not(.walk) .on,.walk #walk,button:active{color:#141612;background:#e3b457}
+#pad,.walk .sit,body:not(.walk) .moving{display:none}.walk #pad{display:block;bottom:104px;text-align:center}
+p{font-size:13px;margin:8px}
+@media(max-width:365px){button{min-width:30px;margin:1px}}
+#status{height:30px;border:0;color:#e3b457}#status:after{content:"  ►"}</style>
+<header>TIPOTE / <button id="status" title="Vaihda näkymää"></button></header>
+<div id="pad"><button data-key="KeyW">▲</button><br><button data-key="KeyA">◀</button><button data-key="KeyS">▼</button><button data-key="KeyD">▶</button></div>
+<footer><p>Katso ympärille vetämällä <span class="moving">· WASD</span></p><span id="places"></span><button id="walk"><span class="sit">Kävele</span><span class="moving">Istu</span></button></footer>
+<script>/*DECK*/</script><script>/*BUNDLE*/</script></html>
